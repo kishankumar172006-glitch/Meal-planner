@@ -1,0 +1,178 @@
+/* Base page setup and centered container */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    background-color: floralwhite;
+    font-family: Arial, Helvetica, sans-serif;
+    color: darkslategray;
+}
+
+body {
+    max-width: 780px;
+    margin: 28px auto;
+    padding: 28px;
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px lightgray;
+    line-height: 1.5;
+}
+
+/* Main heading */
+h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    text-align: center;
+    font-size: 2rem;
+    color: darkgreen;
+    border-bottom: 2px solid mintcream;
+}
+
+/* Ingredient submission form */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background-color: mintcream;
+    border: 1px solid lightgreen;
+    border-radius: 8px;
+}
+
+form label {
+    font-weight: bold;
+    color: darkgreen;
+}
+
+form input[type="text"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: darkslategray;
+    background-color: white;
+    border: 1px solid silver;
+    border-radius: 6px;
+}
+
+form input[type="text"]:focus {
+    outline: none;
+    border-color: seagreen;
+}
+
+form button {
+    align-self: flex-start;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: white;
+    background-color: seagreen;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: darkgreen;
+}
+
+/* Empty-input message shown directly under the form */
+body > p {
+    margin-top: 18px;
+    padding: 12px 14px;
+    background-color: mistyrose;
+    color: darkred;
+    border: 1px solid lightcoral;
+    border-radius: 6px;
+}
+
+/* Results section and summary banner */
+.results {
+    margin-top: 24px;
+}
+
+.results > p:first-child {
+    padding: 10px 14px;
+    background-color: ivory;
+    border: 1px solid wheat;
+    border-radius: 6px;
+    overflow-wrap: break-word;
+}
+
+/* No-match message when no recipe cards follow the summary */
+.results > p + p:last-child {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background-color: cornsilk;
+    color: saddlebrown;
+    border: 1px solid khaki;
+    border-radius: 6px;
+}
+
+.results h2 {
+    margin-top: 20px;
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    color: darkslategray;
+}
+
+.results hr {
+    display: none;
+}
+
+/* Individual recipe cards */
+.recipe {
+    padding: 18px;
+    margin-bottom: 16px;
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-left: 5px solid seagreen;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.recipe h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    color: darkgreen;
+}
+
+.recipe p {
+    margin: 6px 0;
+    overflow-wrap: break-word;
+}
+
+/* Highlight the category badge (first paragraph inside each recipe card) */
+.recipe p:first-of-type {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    font-size: 0.9rem;
+    background-color: honeydew;
+    color: darkgreen;
+    border: 1px solid lightgreen;
+    border-radius: 20px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    body {
+        margin: 12px;
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    .recipe {
+        padding: 14px;
+    }
+}

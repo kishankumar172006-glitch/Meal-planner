@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Meal Planner</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Smart Meal Planner</h1>
+
+    <form action="/" method="POST">
+        <label for="ingredients">Enter ingredients you have at home:</label>
+        <input
+            type="text"
+            id="ingredients"
+            name="ingredients"
+            placeholder="e.g. Eggs, Rice, Onion, Tomato"
+        >
+        <button type="submit">Submit</button>
+    </form>
+
+    {{RESULT}}
+</body>
+</html>

@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Masala Omelette",
+    "category": "Diet",
+    "ingredients": ["eggs", "onion", "tomato", "green chili", "salt", "oil"],
+    "preparation_time": 10,
+    "instructions": [
+      "Finely chop the onion, tomato, and green chili.",
+      "Beat the eggs with salt and the chopped vegetables.",
+      "Heat oil in a pan and cook the omelette on both sides until golden."
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Vegetable Poha",
+    "category": "Diet",
+    "ingredients": ["poha", "onion", "potato", "peas", "turmeric", "salt", "oil"],
+    "preparation_time": 15,
+    "instructions": [
+      "Rinse the poha gently in water and drain.",
+      "Saute chopped onion, diced potato, and peas in oil with turmeric and salt.",
+      "Mix in the soaked poha and steam covered for 2 minutes."
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Moong Dal Khichdi",
+    "category": "Diet",
+    "ingredients": ["rice", "moong dal", "onion", "tomato", "turmeric", "salt", "ghee"],
+    "preparation_time": 25,
+    "instructions": [
+      "Wash the rice and moong dal together.",
+      "Saute chopped onion and tomato in ghee with turmeric.",
+      "Add rice, dal, salt, and water, then pressure cook until soft."
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Egg Bhurji",
+    "category": "Diet",
+    "ingredients": ["eggs", "onion", "tomato", "green chili", "turmeric", "salt", "oil"],
+    "preparation_time": 12,
+    "instructions": [
+      "Heat oil in a pan and saute chopped onion and green chili.",
+      "Add chopped tomato, turmeric, and salt, and cook until soft.",
+      "Pour in beaten eggs and scramble continuously until cooked."
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Jeera Rice",
+    "category": "Diet",
+    "ingredients": ["rice", "cumin seeds", "ghee", "salt"],
+    "preparation_time": 20,
+    "instructions": [
+      "Wash and soak the rice for 10 minutes.",
+      "Heat ghee in a pot and let cumin seeds crackle.",
+      "Add drained rice, salt, and water, then cook covered until fluffy."
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Besan Chilla",
+    "category": "Diet",
+    "ingredients": ["besan", "onion", "tomato", "green chili", "turmeric", "salt", "oil"],
+    "preparation_time": 15,
+    "instructions": [
+      "Mix besan, turmeric, salt, and water into a smooth batter.",
+      "Stir in finely chopped onion, tomato, and green chili.",
+      "Spread a ladle of batter on a greased pan and cook both sides."
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Paneer Bhurji",
+    "category": "Diet",
+    "ingredients": ["paneer", "onion", "tomato", "green chili", "turmeric", "salt", "oil"],
+    "preparation_time": 15,
+    "instructions": [
+      "Crumble the paneer and keep aside.",
+      "Saute chopped onion, green chili, and tomato in oil with turmeric and salt.",
+      "Add crumbled paneer, mix well, and cook for 3 minutes."
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Aloo Paratha",
+    "category": "Cheat",
+    "ingredients": ["wheat flour", "potato", "onion", "green chili", "salt", "butter"],
+    "preparation_time": 25,
+    "instructions": [
+      "Knead wheat flour with water and salt into a soft dough.",
+      "Mash boiled potato with chopped onion, green chili, and salt.",
+      "Stuff the filling into dough balls, roll flat, and roast on a pan with butter."
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Bread Pakora",
+    "category": "Cheat",
+    "ingredients": ["bread", "besan", "potato", "turmeric", "salt", "oil"],
+    "preparation_time": 20,
+    "instructions": [
+      "Prepare a thick batter using besan, turmeric, salt, and water.",
+      "Spread spiced mashed potato between two bread slices and cut diagonally.",
+      "Dip the stuffed bread in batter and fry in hot oil until crisp."
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Masala Maggi",
+    "category": "Cheat",
+    "ingredients": ["instant noodles", "onion", "tomato", "peas", "butter"],
+    "preparation_time": 10,
+    "instructions": [
+      "Melt butter in a pan and saute chopped onion, tomato, and peas.",
+      "Add water and the noodle seasoning, and bring to a boil.",
+      "Add instant noodles and cook for 2 to 3 minutes until tender."
+    ]
+  }
+]
