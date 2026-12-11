@@ -1,5 +1,6 @@
 import html
 from http.server import BaseHTTPRequestHandler, HTTPServer
+import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode
 
@@ -16,8 +17,8 @@ from planner import (
     sort_meal_plan,
 )
 
-HOST = "localhost"
-PORT = 8000
+HOST = "0.0.0.0"
+DEFAULT_PORT = 8000
 
 # Resolve paths relative to this file so the server works from any directory.
 BASE_DIR = Path(__file__).resolve().parent
@@ -558,10 +559,16 @@ class MealPlannerHandler(BaseHTTPRequestHandler):
             self.send_error(404, "Page Not Found")
 
 
+def get_server_port() -> int:
+    """Read the listening port from PORT, falling back to 8000 locally."""
+    return int(os.environ.get("PORT") or DEFAULT_PORT)
+
+
 def run_server() -> None:
-    """Start the local HTTP server until interrupted with Ctrl+C."""
-    server = HTTPServer((HOST, PORT), MealPlannerHandler)
-    print(f"Smart Meal Planner server running at http://{HOST}:{PORT}")
+    """Start the HTTP server until interrupted with Ctrl+C."""
+    port = get_server_port()
+    server = HTTPServer((HOST, port), MealPlannerHandler)
+    print(f"Smart Meal Planner server running on http://{HOST}:{port} (local: http://localhost:{port})")
     print("Press Ctrl+C to stop the server.")
 
     try:
