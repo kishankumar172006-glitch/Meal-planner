@@ -23,12 +23,39 @@ body {
 /* Main heading */
 h1 {
     margin-top: 0;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     padding-bottom: 12px;
     text-align: center;
     font-size: 2rem;
     color: darkgreen;
     border-bottom: 2px solid mintcream;
+}
+
+/* Top navigation */
+.top-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: darkgreen;
+    background-color: honeydew;
+    border: 1px solid lightgreen;
+    border-radius: 6px;
+}
+
+.nav-link:hover {
+    background-color: seagreen;
+    color: white;
+    border-color: seagreen;
 }
 
 /* Ingredient submission form */
@@ -47,7 +74,9 @@ form label {
     color: darkgreen;
 }
 
-form input[type="text"] {
+form input[type="text"],
+form input[type="date"],
+form select {
     width: 100%;
     padding: 10px 12px;
     font-size: 1rem;
@@ -57,7 +86,9 @@ form input[type="text"] {
     border-radius: 6px;
 }
 
-form input[type="text"]:focus {
+form input[type="text"]:focus,
+form input[type="date"]:focus,
+form select:focus {
     outline: none;
     border-color: seagreen;
 }
@@ -146,7 +177,8 @@ body > p {
 }
 
 /* Highlight the category badge (first paragraph inside each recipe card) */
-.recipe p:first-of-type {
+.recipe p:first-of-type,
+.recipe-category {
     display: inline-block;
     margin-bottom: 10px;
     padding: 4px 12px;
@@ -155,6 +187,202 @@ body > p {
     color: darkgreen;
     border: 1px solid lightgreen;
     border-radius: 20px;
+}
+
+/* View Recipe and Back buttons */
+.view-recipe-btn,
+.back-link {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    background-color: seagreen;
+    border-radius: 6px;
+}
+
+.view-recipe-btn:hover,
+.back-link:hover {
+    background-color: darkgreen;
+}
+
+/* Recipe details view */
+.recipe-detail {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-left: 5px solid seagreen;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.recipe-detail h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: darkgreen;
+}
+
+.recipe-detail h3 {
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: darkslategray;
+}
+
+.detail-list,
+.detail-steps {
+    margin-top: 6px;
+    padding-left: 22px;
+}
+
+.detail-list li,
+.detail-steps li {
+    margin-bottom: 6px;
+}
+
+/* Add to Meal Plan section on recipe detail page */
+.plan-form-section {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid gainsboro;
+}
+
+.plan-form {
+    margin-top: 10px;
+}
+
+.plan-message {
+    margin: 10px 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+.plan-success {
+    background-color: honeydew;
+    color: darkgreen;
+    border: 1px solid lightgreen;
+}
+
+.plan-error {
+    background-color: mistyrose;
+    color: darkred;
+    border: 1px solid lightcoral;
+}
+
+/* View Meal Plan page */
+.meal-plan-section h2 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+    color: darkgreen;
+}
+
+.empty-plan {
+    padding: 14px;
+    background-color: cornsilk;
+    color: saddlebrown;
+    border: 1px solid khaki;
+    border-radius: 6px;
+}
+
+.meal-plan-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-left: 5px solid seagreen;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.meal-plan-info {
+    flex: 1;
+}
+
+.meal-plan-card h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    color: darkgreen;
+}
+
+.meal-plan-card p {
+    margin: 6px 0;
+}
+
+.meal-type-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.9rem;
+    background-color: honeydew;
+    color: darkgreen;
+    border: 1px solid lightgreen;
+    border-radius: 20px;
+}
+
+/* Delete button form inside meal-plan cards */
+.delete-form {
+    display: inline-block;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    border: none;
+}
+
+.delete-btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: white;
+    background-color: crimson;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: darkred;
+}
+
+/* Grocery list page and action links */
+.grocery-section h2 {
+    margin-top: 0;
+    margin-bottom: 14px;
+    font-size: 1.4rem;
+    color: darkgreen;
+}
+
+.grocery-list {
+    margin: 12px 0 18px;
+    padding: 16px 20px 16px 36px;
+    background-color: white;
+    border: 1px solid gainsboro;
+    border-left: 5px solid seagreen;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px lightgray;
+}
+
+.grocery-list li {
+    margin-bottom: 6px;
+    overflow-wrap: break-word;
+}
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.page-actions .back-link {
+    margin-top: 0;
 }
 
 /* Mobile responsiveness */
@@ -168,11 +396,28 @@ body > p {
         font-size: 1.6rem;
     }
 
-    form button {
-        width: 100%;
+    .top-nav {
+        justify-content: center;
     }
 
-    .recipe {
+    .nav-link,
+    form button,
+    .view-recipe-btn,
+    .back-link,
+    .delete-form,
+    .delete-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .meal-plan-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .recipe,
+    .recipe-detail,
+    .meal-plan-card {
         padding: 14px;
     }
 }
