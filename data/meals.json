@@ -118,5 +118,245 @@
       "Add water and the noodle seasoning, and bring to a boil.",
       "Add instant noodles and cook for 2 to 3 minutes until tender."
     ]
+  },
+  {
+    "id": 11,
+    "name": "Vegetable Upma",
+    "category": "Diet",
+    "ingredients": ["sooji", "onion", "tomato", "peas", "mustard seeds", "salt", "oil"],
+    "preparation_time": 15,
+    "instructions": [
+      "Dry roast sooji in a pan for 3 to 4 minutes and keep aside.",
+      "Heat oil in the pan, crackle mustard seeds, and saute chopped onion, tomato, and peas.",
+      "Add water and salt, bring to a boil, then stir in roasted sooji and cook covered for 3 minutes."
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Masala Oats",
+    "category": "Diet",
+    "ingredients": ["oats", "onion", "tomato", "peas", "turmeric", "salt", "oil"],
+    "preparation_time": 10,
+    "instructions": [
+      "Heat oil in a pan and saute chopped onion, tomato, and peas.",
+      "Add turmeric and salt, then pour in water and bring to a boil.",
+      "Stir in oats and cook for 3 to 4 minutes until thick and soft."
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Dal Tadka",
+    "category": "Diet",
+    "ingredients": ["toor dal", "onion", "tomato", "garlic", "cumin seeds", "turmeric", "salt", "ghee"],
+    "preparation_time": 25,
+    "instructions": [
+      "Wash toor dal and pressure cook with water, turmeric, and salt until soft.",
+      "Heat ghee in a small pan and crackle cumin seeds with chopped garlic.",
+      "Saute chopped onion and tomato until soft, then pour this tempering over the cooked dal."
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Aloo Matar",
+    "category": "Diet",
+    "ingredients": ["potato", "peas", "onion", "tomato", "turmeric", "garam masala", "salt", "oil"],
+    "preparation_time": 25,
+    "instructions": [
+      "Heat oil in a pan and saute chopped onion until light brown.",
+      "Add chopped tomato, turmeric, garam masala, and salt, and cook until soft.",
+      "Add diced potato, peas, and water, then cover and simmer until the potatoes are tender."
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Palak Paneer",
+    "category": "Diet",
+    "ingredients": ["spinach", "paneer", "onion", "tomato", "garlic", "cumin seeds", "salt", "oil"],
+    "preparation_time": 25,
+    "instructions": [
+      "Boil spinach leaves in water for 3 minutes, cool, and blend or mash into a smooth puree.",
+      "Heat oil in a pan, crackle cumin seeds, and saute chopped garlic, onion, and tomato.",
+      "Stir in the spinach puree, salt, and paneer cubes, then simmer for 5 minutes."
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Rajma Masala",
+    "category": "Diet",
+    "ingredients": ["rajma", "onion", "tomato", "ginger", "garlic", "turmeric", "garam masala", "salt", "oil"],
+    "preparation_time": 35,
+    "instructions": [
+      "Boil soaked rajma with water and salt in a pressure cooker until soft.",
+      "Heat oil in a pan and saute chopped onion, ginger, and garlic until golden.",
+      "Add chopped tomato, turmeric, and garam masala, cook into a thick gravy, then simmer with boiled rajma for 10 minutes."
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Bhindi Masala",
+    "category": "Diet",
+    "ingredients": ["okra", "onion", "tomato", "turmeric", "coriander powder", "salt", "oil"],
+    "preparation_time": 20,
+    "instructions": [
+      "Wash, dry completely, and chop the okra into small pieces.",
+      "Heat oil in a pan and saute sliced onion until soft.",
+      "Add okra, chopped tomato, turmeric, coriander powder, and salt, and cook uncovered on low heat until tender."
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Chana Masala",
+    "category": "Diet",
+    "ingredients": ["chickpeas", "onion", "tomato", "ginger", "cumin seeds", "garam masala", "salt", "oil"],
+    "preparation_time": 30,
+    "instructions": [
+      "Pressure cook soaked chickpeas with water and salt until tender.",
+      "Heat oil in a pan, crackle cumin seeds, and saute chopped onion and ginger.",
+      "Add chopped tomato and garam masala, cook until thick, then mix in chickpeas and simmer for 8 minutes."
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Curd Rice",
+    "category": "Diet",
+    "ingredients": ["rice", "curd", "mustard seeds", "green chili", "salt", "oil"],
+    "preparation_time": 15,
+    "instructions": [
+      "Mash cooked rice slightly while warm and let it cool down.",
+      "Mix in fresh curd and salt until smooth and creamy.",
+      "Heat oil in a small pan, crackle mustard seeds and chopped green chili, and pour over the rice."
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Sprouted Moong Salad",
+    "category": "Diet",
+    "ingredients": ["moong sprouts", "onion", "tomato", "green chili", "lemon", "salt"],
+    "preparation_time": 10,
+    "instructions": [
+      "Finely chop the onion, tomato, and green chili.",
+      "Toss moong sprouts together with the chopped vegetables in a bowl.",
+      "Squeeze fresh lemon juice, sprinkle salt, and mix well before serving."
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Roasted Makhana",
+    "category": "Diet",
+    "ingredients": ["makhana", "ghee", "turmeric", "black pepper", "salt"],
+    "preparation_time": 10,
+    "instructions": [
+      "Heat ghee in a wide pan on low flame.",
+      "Add makhana and roast for 6 to 8 minutes while stirring until crisp.",
+      "Turn off the heat, sprinkle turmeric, black pepper, and salt, and toss well."
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Paneer Paratha",
+    "category": "Cheat",
+    "ingredients": ["wheat flour", "paneer", "onion", "green chili", "salt", "butter"],
+    "preparation_time": 25,
+    "instructions": [
+      "Knead wheat flour with water and salt into a smooth dough.",
+      "Mix crumbled paneer with finely chopped onion, green chili, and salt.",
+      "Stuff the paneer mixture into dough balls, roll flat, and roast on a pan with butter."
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Chole Bhature",
+    "category": "Cheat",
+    "ingredients": ["maida", "chickpeas", "onion", "tomato", "garam masala", "curd", "salt", "oil"],
+    "preparation_time": 40,
+    "instructions": [
+      "Knead maida with curd, salt, and water into a soft dough and rest for 20 minutes.",
+      "Cook boiled chickpeas in a pan with oil, chopped onion, tomato, garam masala, and salt.",
+      "Roll the dough into small discs and deep fry in hot oil until puffed and golden."
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Pav Bhaji",
+    "category": "Cheat",
+    "ingredients": ["pav", "potato", "peas", "onion", "tomato", "turmeric", "garam masala", "salt", "butter"],
+    "preparation_time": 30,
+    "instructions": [
+      "Boil potato and peas in water until soft, then mash them well.",
+      "Melt butter in a pan and saute chopped onion and tomato with turmeric, garam masala, and salt.",
+      "Mix in the mashed vegetables, simmer with a little water, and serve with butter-toasted pav."
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Aloo Tikki",
+    "category": "Cheat",
+    "ingredients": ["potato", "peas", "bread", "green chili", "garam masala", "salt", "oil"],
+    "preparation_time": 25,
+    "instructions": [
+      "Mash boiled potato with boiled peas, crumbled bread, chopped green chili, garam masala, and salt.",
+      "Shape the mixture into flat round patties.",
+      "Shallow fry the patties in oil on a pan until crisp and golden brown on both sides."
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Bhel Puri",
+    "category": "Cheat",
+    "ingredients": ["puffed rice", "sev", "onion", "tomato", "potato", "lemon", "salt"],
+    "preparation_time": 10,
+    "instructions": [
+      "Finely chop the onion, tomato, and boiled potato.",
+      "Combine puffed rice, chopped vegetables, and salt in a mixing bowl.",
+      "Top with sev and fresh lemon juice, toss quickly, and serve immediately."
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Bombay Cheese Sandwich",
+    "category": "Cheat",
+    "ingredients": ["bread", "cheese", "potato", "onion", "tomato", "butter", "salt"],
+    "preparation_time": 12,
+    "instructions": [
+      "Slice the boiled potato, onion, and tomato into thin rounds.",
+      "Spread butter on bread slices, layer the vegetables and cheese, and sprinkle salt.",
+      "Toast the sandwich on a pan with butter until golden and the cheese melts."
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Egg Fried Rice",
+    "category": "Cheat",
+    "ingredients": ["rice", "eggs", "onion", "peas", "soy sauce", "black pepper", "salt", "oil"],
+    "preparation_time": 20,
+    "instructions": [
+      "Cook rice in water until fluffy and let it cool slightly.",
+      "Heat oil in a pan, scramble beaten eggs with salt, and saute chopped onion and peas.",
+      "Add the cooked rice, soy sauce, and black pepper, then toss on high heat for 3 minutes."
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Onion Pakora",
+    "category": "Cheat",
+    "ingredients": ["onion", "besan", "green chili", "turmeric", "salt", "oil"],
+    "preparation_time": 20,
+    "instructions": [
+      "Thinly slice the onion and mix with chopped green chili, turmeric, and salt.",
+      "Add besan and a little water to coat the onions in a thick batter.",
+      "Drop small spoonfuls into hot oil and fry until crisp and golden."
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Paneer Butter Masala",
+    "category": "Cheat",
+    "ingredients": ["paneer", "tomato", "onion", "ginger", "garlic", "garam masala", "milk", "butter", "salt"],
+    "preparation_time": 30,
+    "instructions": [
+      "Melt butter in a pan and saute chopped onion, ginger, garlic, and tomato until soft.",
+      "Mash or blend the cooked mixture into a smooth gravy and return it to the pan.",
+      "Add garam masala, salt, milk, and paneer cubes, then simmer for 5 minutes."
+    ]
   }
 ]

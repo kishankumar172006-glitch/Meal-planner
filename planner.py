@@ -6,6 +6,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 MEALS_PATH = BASE_DIR / "data" / "meals.json"
 MEAL_PLAN_PATH = BASE_DIR / "data" / "meal_plan.json"
+EXTRA_GROCERIES_PATH = BASE_DIR / "data" / "extra_groceries.json"
+REMOVED_GROCERIES_PATH = BASE_DIR / "data" / "removed_groceries.json"
 
 VALID_MEAL_TYPES = {
     "breakfast": "Breakfast",
@@ -96,14 +98,25 @@ def get_recipe_by_id(recipe_id):
     return None
 
 
-def load_meal_plan():
-    """Read and return the list of planned meals from data/meal_plan.json."""
-    if not MEAL_PLAN_PATH.is_file():
+def load_json_list(file_path):
+    """Read and return a JSON list from file_path, or [] if missing/empty."""
+    if not file_path.is_file():
         return []
-    content = MEAL_PLAN_PATH.read_text(encoding="utf-8").strip()
+    content = file_path.read_text(encoding="utf-8").strip()
     if not content:
         return []
     return json.loads(content)
+
+
+def save_json_list(file_path, items):
+    """Write a Python list as formatted JSON to file_path."""
+    with open(file_path, "w", encoding="utf-8") as file:
+        json.dump(items, file, indent=2)
+
+
+def load_meal_plan():
+    """Read and return the list of planned meals from data/meal_plan.json."""
+    return load_json_list(MEAL_PLAN_PATH)
 
 
 def validate_date(meal_date):
@@ -138,8 +151,7 @@ def normalize_meal_type(meal_type):
 
 def save_meal_plan(meal_plan):
     """Write the given meal-plan list to data/meal_plan.json."""
-    with open(MEAL_PLAN_PATH, "w", encoding="utf-8") as file:
-        json.dump(meal_plan, file, indent=2)
+    save_json_list(MEAL_PLAN_PATH, meal_plan)
 
 
 def save_planned_meal(recipe_id, meal_date, meal_type):
@@ -240,16 +252,121 @@ def sort_meal_plan(meal_plan):
     return sorted(meal_plan, key=get_meal_sort_key)
 
 
-def generate_grocery_list():
-    """Return a sorted list of unique ingredients across all planned meals."""
+def load_extra_groceries():
+    """Read and return manually added grocery ingredients from extra_groceries.json."""
+    return clean_ingredient_list(load_json_list(EXTRA_GROCERIES_PATH))
+
+
+def save_extra_groceries(ingredients):
+    """Save a sorted list of unique lowercase extra groceries to extra_groceries.json."""
+    cleaned = sorted(clean_ingredient_list(ingredients))
+    save_json_list(EXTRA_GROCERIES_PATH, cleaned)
+
+
+def load_removed_groceries():
+    """Read and return deleted planned-meal ingredients from removed_groceries.json."""
+    return clean_ingredient_list(load_json_list(REMOVED_GROCERIES_PATH))
+
+
+def save_removed_groceries(ingredients):
+    """Save a sorted list of unique lowercase removed groceries."""
+    cleaned = sorted(clean_ingredient_list(ingredients))
+    save_json_list(REMOVED_GROCERIES_PATH, cleaned)
+
+
+def get_planned_meal_ingredients():
+    """Return unique cleaned ingredients from all recipes in the meal plan."""
     meal_plan = load_meal_plan()
-    all_ingredients = []
+    planned_ingredients = []
 
     for entry in meal_plan:
         recipe_id = parse_recipe_id_input(entry.get("recipe_id"))
         recipe = get_recipe_by_id(recipe_id) if recipe_id is not None else None
         if recipe is not None:
-            all_ingredients.extend(recipe.get("ingredients", []))
+            planned_ingredients.extend(recipe.get("ingredients", []))
+
+    return clean_ingredient_list(planned_ingredients)
+
+
+def generate_grocery_list():
+    """Return a sorted list of unique active grocery ingredients."""
+    all_ingredients = get_planned_meal_ingredients()
+    all_ingredients.extend(load_extra_groceries())
 
     unique_ingredients = clean_ingredient_list(all_ingredients)
-    return sorted(unique_ingredients)
+    removed = load_removed_groceries()
+
+    active_ingredients = []
+    for item in unique_ingredients:
+        if item not in removed:
+            active_ingredients.append(item)
+
+    return sorted(active_ingredients)
+
+
+def add_extra_groceries(selected_ingredients):
+    """Add selected ingredients to the grocery list without duplicates."""
+    cleaned_selected = clean_ingredient_list(selected_ingredients)
+    if not cleaned_selected:
+        return {"success": False, "message": "Please select at least one ingredient."}
+
+    current_grocery_list = generate_grocery_list()
+    planned_ingredients = get_planned_meal_ingredients()
+    existing_extra = load_extra_groceries()
+    removed = load_removed_groceries()
+
+    added_items = []
+    for item in cleaned_selected:
+        if item in current_grocery_list:
+            continue
+        if item in removed:
+            removed.remove(item)
+        if item not in planned_ingredients and item not in existing_extra:
+            existing_extra.append(item)
+        current_grocery_list.append(item)
+        added_items.append(item)
+
+    if not added_items:
+        return {
+            "success": False,
+            "message": "Selected ingredients are already in your grocery list.",
+        }
+
+    save_extra_groceries(existing_extra)
+    save_removed_groceries(removed)
+    added_text = ", ".join(added_items)
+    return {
+        "success": True,
+        "message": f"Added to grocery list: {added_text}.",
+    }
+
+
+def delete_grocery_item(ingredient):
+    """Remove one ingredient from the grocery list without changing meal plans."""
+    cleaned = clean_ingredient_list([ingredient])
+    if not cleaned:
+        return {"success": False, "message": "Invalid grocery ingredient."}
+
+    target = cleaned[0]
+    current_grocery_list = generate_grocery_list()
+    if target not in current_grocery_list:
+        return {"success": False, "message": "Grocery ingredient not found."}
+
+    # Remove from manually added groceries if present.
+    existing_extra = load_extra_groceries()
+    if target in existing_extra:
+        updated_extra = []
+        for item in existing_extra:
+            if item != target:
+                updated_extra.append(item)
+        save_extra_groceries(updated_extra)
+
+    # If it comes from a saved meal plan recipe, mark it removed so it stays hidden.
+    planned_ingredients = get_planned_meal_ingredients()
+    if target in planned_ingredients:
+        removed = load_removed_groceries()
+        if target not in removed:
+            removed.append(target)
+            save_removed_groceries(removed)
+
+    return {"success": True, "message": f"Removed '{target}' from your grocery list."}

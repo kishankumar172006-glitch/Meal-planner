@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "recipe_id": 1,
+    "recipe_name": "Masala Omelette",
+    "date": "2026-12-11",
+    "meal_type": "Dinner"
+  }
+]

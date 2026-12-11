@@ -242,6 +242,37 @@ body > p {
     margin-bottom: 6px;
 }
 
+/* Ingredient checklist form on recipe detail page */
+.ingredient-select-form {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+}
+
+.ingredient-check-list {
+    list-style: none;
+    margin: 0 0 8px;
+    padding-left: 0;
+}
+
+.ingredient-check-list li {
+    margin-bottom: 8px;
+}
+
+.ingredient-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    color: darkslategray;
+    cursor: pointer;
+}
+
+.ingredient-check input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
 /* Add to Meal Plan section on recipe detail page */
 .plan-form-section {
     margin-top: 22px;
@@ -359,8 +390,9 @@ body > p {
 }
 
 .grocery-list {
+    list-style: none;
     margin: 12px 0 18px;
-    padding: 16px 20px 16px 36px;
+    padding: 8px 18px;
     background-color: white;
     border: 1px solid gainsboro;
     border-left: 5px solid seagreen;
@@ -368,8 +400,20 @@ body > p {
     box-shadow: 0 2px 5px lightgray;
 }
 
-.grocery-list li {
-    margin-bottom: 6px;
+.grocery-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid gainsboro;
+}
+
+.grocery-item:last-child {
+    border-bottom: none;
+}
+
+.grocery-name {
     overflow-wrap: break-word;
 }
 
@@ -410,7 +454,8 @@ body > p {
         text-align: center;
     }
 
-    .meal-plan-card {
+    .meal-plan-card,
+    .grocery-item {
         flex-direction: column;
         align-items: flex-start;
     }

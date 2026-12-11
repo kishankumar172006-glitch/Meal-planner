@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlencode
 
 from planner import (
+    add_extra_groceries,
+    delete_grocery_item,
     delete_planned_meal,
     filter_recipes_by_category,
     find_matching_recipes,
@@ -154,8 +156,10 @@ def build_recipe_detail_html(
     is_success: bool = True,
     selected_date: str = "",
     selected_meal_type: str = "Breakfast",
+    grocery_message: str = "",
+    grocery_success: bool = True,
 ) -> str:
-    """Build escaped HTML for a recipe's details, steps, and Add to Meal Plan form."""
+    """Build escaped HTML for a recipe's details, ingredient selection, and meal-plan form."""
     recipe_id = int(recipe["id"])
     name = html.escape(str(recipe["name"]))
     category = html.escape(str(recipe["category"]))
@@ -168,7 +172,10 @@ def build_recipe_detail_html(
 
     ingredient_items = []
     for item in recipe["ingredients"]:
-        ingredient_items.append(f"<li>{html.escape(str(item))}</li>")
+        safe_item = html.escape(str(item))
+        ingredient_items.append(
+            f'<li><label class="ingredient-check"><input type="checkbox" name="selected_ingredients" value="{safe_item}"> <span>{safe_item}</span></label></li>'
+        )
 
     step_items = []
     for step in recipe["instructions"]:
@@ -180,6 +187,11 @@ def build_recipe_detail_html(
         is_selected = " selected" if option.lower() == normalized_meal else ""
         safe_option = html.escape(option)
         meal_options.append(f'<option value="{safe_option}"{is_selected}>{safe_option}</option>')
+
+    grocery_message_html = ""
+    if grocery_message:
+        grocery_class = "plan-success" if grocery_success else "plan-error"
+        grocery_message_html = f'<p class="plan-message {grocery_class}">{html.escape(grocery_message)}</p>'
 
     message_html = ""
     if status_message:
@@ -193,9 +205,16 @@ def build_recipe_detail_html(
         <p><strong>Preparation time:</strong> {prep_time} minutes</p>
 
         <h3>Ingredients</h3>
-        <ul class="detail-list">
-            {"".join(ingredient_items)}
-        </ul>
+        {grocery_message_html}
+        <form class="ingredient-select-form" action="/grocery-list/add" method="POST">
+            <input type="hidden" name="recipe_id" value="{recipe_id}">
+            <input type="hidden" name="ingredients" value="{safe_raw_input}">
+            <input type="hidden" name="category" value="{safe_selected_category}">
+            <ul class="ingredient-check-list">
+                {"".join(ingredient_items)}
+            </ul>
+            <button type="submit">Add Selected Ingredients to Grocery List</button>
+        </form>
 
         <h3>Cooking Instructions</h3>
         <ol class="detail-steps">
@@ -222,7 +241,10 @@ def build_recipe_detail_html(
             </form>
         </section>
 
-        <a class="back-link" href="{safe_back_url}">&larr; {back_label}</a>
+        <div class="page-actions">
+            <a class="back-link" href="{safe_back_url}">&larr; {back_label}</a>
+            <a class="nav-link" href="/grocery-list">View Grocery List</a>
+        </div>
     </article>"""
     return build_detail_page_html(str(recipe["name"]), body_html)
 
@@ -271,19 +293,35 @@ def build_meal_plan_html(
     return build_detail_page_html("My Meal Plan", "\n".join(parts))
 
 
-def build_grocery_list_html(ingredients: list[str]) -> str:
-    """Build escaped HTML for the combined grocery list page."""
+def build_grocery_list_html(
+    ingredients: list[str],
+    status_message: str = "",
+    status_kind: str = "",
+) -> str:
+    """Build escaped HTML for the combined grocery list page with Delete buttons."""
     parts = ['<section class="grocery-section">', "<h2>Combined Grocery List</h2>"]
+
+    if status_message and status_kind in ("success", "error"):
+        message_class = "plan-success" if status_kind == "success" else "plan-error"
+        safe_message = html.escape(status_message)
+        parts.append(f'<p class="plan-message {message_class}">{safe_message}</p>')
 
     if not ingredients:
         parts.append(
-            '<p class="empty-plan">Your grocery list is empty. Add meals to your meal plan first.</p>'
+            '<p class="empty-plan">Your grocery list is empty. Add meals to your meal plan or select ingredients from a recipe.</p>'
         )
     else:
         parts.append(f"<p>Total unique ingredients: <strong>{len(ingredients)}</strong></p>")
         parts.append('<ul class="grocery-list">')
         for item in ingredients:
-            parts.append(f"<li>{html.escape(str(item))}</li>")
+            safe_item = html.escape(str(item))
+            parts.append('<li class="grocery-item">')
+            parts.append(f'<span class="grocery-name">{safe_item}</span>')
+            parts.append('<form class="delete-form" action="/grocery-list/delete" method="POST">')
+            parts.append(f'<input type="hidden" name="ingredient" value="{safe_item}">')
+            parts.append('<button class="delete-btn" type="submit">Delete</button>')
+            parts.append("</form>")
+            parts.append("</li>")
         parts.append("</ul>")
 
     parts.append('<div class="page-actions">')
@@ -418,6 +456,42 @@ class MealPlannerHandler(BaseHTTPRequestHandler):
         query = urlencode({"status": status_kind, "message": result["message"]})
         self.send_redirect(f"/meal-plan?{query}")
 
+    def handle_add_extra_groceries(self, raw_body: str) -> None:
+        """Handle POST /grocery-list/add from the recipe detail ingredient checkboxes."""
+        form_data = parse_qs(raw_body)
+        raw_id = form_data.get("recipe_id", [""])[0]
+        raw_input = form_data.get("ingredients", [""])[0].strip()
+        selected_category = normalize_category(form_data.get("category", ["All"])[0])
+        selected_ingredients = form_data.get("selected_ingredients", [])
+        back_url = build_search_url(raw_input, selected_category)
+
+        recipe_id = parse_recipe_id(raw_id)
+        recipe = get_recipe_by_id(recipe_id) if recipe_id is not None else None
+        if recipe is None:
+            self.send_recipe_not_found(back_url, message="Invalid recipe ID.")
+            return
+
+        result = add_extra_groceries(selected_ingredients)
+        page = build_recipe_detail_html(
+            recipe,
+            back_url,
+            raw_input=raw_input,
+            selected_category=selected_category,
+            grocery_message=result["message"],
+            grocery_success=result["success"],
+        )
+        self.send_bytes(page.encode("utf-8"), "text/html; charset=utf-8")
+
+    def handle_delete_grocery_item(self, raw_body: str) -> None:
+        """Handle POST /grocery-list/delete and redirect back to /grocery-list."""
+        form_data = parse_qs(raw_body)
+        ingredient = form_data.get("ingredient", [""])[0].strip()
+
+        result = delete_grocery_item(ingredient)
+        status_kind = "success" if result["success"] else "error"
+        query = urlencode({"status": status_kind, "message": result["message"]})
+        self.send_redirect(f"/grocery-list?{query}")
+
     def do_GET(self) -> None:
         """Respond to GET requests from the browser."""
         if "?" in self.path:
@@ -443,8 +517,15 @@ class MealPlannerHandler(BaseHTTPRequestHandler):
             page = build_meal_plan_html(meal_plan, status_message=status_message, status_kind=status_kind)
             self.send_bytes(page.encode("utf-8"), "text/html; charset=utf-8")
         elif request_path == "/grocery-list":
+            params = parse_qs(query_string)
+            status_kind = params.get("status", [""])[0].strip().lower()
+            status_message = params.get("message", [""])[0].strip()
             ingredients = generate_grocery_list()
-            page = build_grocery_list_html(ingredients)
+            page = build_grocery_list_html(
+                ingredients,
+                status_message=status_message,
+                status_kind=status_kind,
+            )
             self.send_bytes(page.encode("utf-8"), "text/html; charset=utf-8")
         elif request_path == "/static/style.css":
             if not CSS_PATH.is_file():
@@ -469,6 +550,10 @@ class MealPlannerHandler(BaseHTTPRequestHandler):
             self.handle_add_to_meal_plan(raw_body)
         elif request_path == "/meal-plan/delete":
             self.handle_delete_planned_meal(raw_body)
+        elif request_path == "/grocery-list/add":
+            self.handle_add_extra_groceries(raw_body)
+        elif request_path == "/grocery-list/delete":
+            self.handle_delete_grocery_item(raw_body)
         else:
             self.send_error(404, "Page Not Found")
 
